@@ -35,7 +35,7 @@ body{margin:0;font:14px/1.4 "gg sans","Segoe UI",system-ui,sans-serif;background
 <a class="skip" href="#main">Skip to content</a>
 <noscript><p style="padding:12px">This page needs JavaScript to preview your images.</p></noscript>
 <style>
-.app{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+.app{display:grid;grid-template-columns:360px 1fr;min-height:100vh}
 @media(max-width:860px){.app{grid-template-columns:1fr}}
 .side{background:var(--side,var(--bg2));border-right:1px solid var(--line);padding:18px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
 @media(max-width:860px){.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}main{padding:12px!important}}
@@ -105,7 +105,7 @@ input[type=color]{width:44px;height:30px;border:0;background:none;padding:0}
   <details class="note"><summary>Sources and limits</summary><p class="hint">Display sizes are CSS approximations, not a pixel-perfect copy of the Discord client. For the banner, 680 x 240 (17:6 ratio) is the minimum cited by Discord help pages, relayed by third-party guides. For the avatar, Discord does not publish a pixel size: 128 px and 512 px are common recommendations. Check against your real client.</p></details>
 </aside>
 
-<main id="main" tabindex="-1" style="padding:20px;min-width:0;overflow:auto">
+<main id="main" tabindex="-1" style="padding:20px;min-width:0;overflow-x:clip;overflow-y:auto">
 <nav class="tabs" id="tabs" aria-label="Preview sections"><span class="ind" id="ind"></span>
   <button type="button" data-t="profile" class="on">Profile</button>
   <button type="button" data-t="app">In the app</button>
