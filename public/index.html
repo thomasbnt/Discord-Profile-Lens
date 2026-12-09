@@ -548,7 +548,7 @@ function applyTheme(){var c=PRE[TH]||PRE.dark,L=!!c.L,st=root.style,B=c.B,W="#ff
   st.setProperty("--side",L?mix(B,K,.07):mix(B,K,.35));
   st.setProperty("--tx",c.tx);st.setProperty("--brand",c.brand);
   st.setProperty("--card",L?W:mix(B,K,.4));st.setProperty("--card2",L?bg2:B);
-  st.setProperty("--hd",mix(c.tx,L?K:W,.6));st.setProperty("--mut",mix(c.tx,bg1,.42));st.setProperty("--line",mix(bg1,c.tx,.18));
+  st.setProperty("--hd",mix(c.tx,L?K:W,.6));st.setProperty("--mut",mix(c.tx,bg1,L?.15:.42));st.setProperty("--line",mix(bg1,c.tx,L?.35:.18));
   body.classList.toggle("light",L);pressed("theme",TH);
   var m=$('meta[name="theme-color"]');if(m)m.content=B;}
 function saveTheme(){try{localStorage.setItem(KEY,JSON.stringify({preset:TH}))}catch(e){}}
