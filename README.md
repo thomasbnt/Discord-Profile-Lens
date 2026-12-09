@@ -21,7 +21,7 @@ Preview your Discord avatar, banner and server icon at every size. Runs fully in
   - **Legibility**: legibility scale and circular crop of the source image.
 - **File checks**: type, square ratio and resolution for the avatar. Size, resolution and 17:6 ratio for the banner.
 - **Settings**: display name, username, server name, banner color, embed color, status, BOT tag, server icon shape (circle or rounded), zoom.
-- **Themes**: Light, Dark, Black, Purple, Midnight, Plum. The default follows your system preference.
+- **Themes**: Light, Dark, Black, Purple, Midnight, Plum. Dark by default, your choice is saved.
 - **Languages**: English and French.
 - **Private**: nothing is uploaded. Images stay in your browser. Only your settings are saved, in `localStorage`.
 
