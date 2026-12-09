@@ -8,6 +8,9 @@
 
 Preview your Discord avatar, banner and server icon at every size. Runs fully in your browser.
 
+> [!TIP]
+> **Live:** [discordprofilelens.thomasbnt.dev](https://discordprofilelens.thomasbnt.dev/)
+
 ## Deploy
 
 Cloudflare Workers, static assets only, no Worker script.
