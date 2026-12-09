@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord avatar and banner preview</title>
+<meta name="description" content="Preview your Discord avatar, banner and server icon at every size. Runs fully in your browser.">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#1e1f22">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Discord avatar and banner preview">
+<meta property="og:description" content="Preview your Discord avatar, banner and server icon at every size. Runs fully in your browser.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Discord avatar and banner preview">
+<meta name="twitter:description" content="Preview your Discord avatar, banner and server icon at every size. Runs fully in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235865f2'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23fff'/%3E%3Cpath d='M7 27c1-5 5-8 9-8s8 3 9 8z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Interactive Discord profile preview tool. Load an avatar and a banner, then see them at every size: member list, messages, profile card, full profile, server icon. Shows file dimensions and format checks, with light, dark and color themes. Available in English and French.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Discord avatar and banner preview","description":"Preview your Discord avatar, banner and server icon at every size. Runs fully in your browser.","applicationCategory":"DesignApplication","operatingSystem":"Any","inLanguage":["en","fr"]}</script>
+<style>
+:root{--bg1:#313338;--bg2:#2b2d31;--bg3:#1e1f22;--card:#111214;--card2:#1e1f22;--tx:#dbdee1;--mut:#949ba4;--hd:#f2f3f5;--line:#3f4147;--brand:#5865f2;--ok:#23a55a;--warn:#f0b232;--bad:#f23f43;--av:none;--bn:none;--bncolor:#5865f2;--embed:#5865f2}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;border:3px solid transparent;background-clip:padding-box;transition:background .2s}
+::-webkit-scrollbar-thumb:hover{background:var(--brand);border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-corner{background:transparent}
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
+body{margin:0;font:14px/1.4 "gg sans","Segoe UI",system-ui,sans-serif;background:var(--bg3);color:var(--tx)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<noscript><p style="padding:12px">This page needs JavaScript to preview your images.</p></noscript>
+<style>
+.app{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+@media(max-width:860px){.app{grid-template-columns:1fr}}
+.side{background:var(--side,var(--bg2));border-right:1px solid var(--line);padding:18px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+@media(max-width:860px){.side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}main{padding:12px!important}}
+.side h1{font-size:16px;margin:0 0 4px;color:var(--hd)}
+details summary{cursor:pointer;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:0 0 10px}
+.side p.sub{margin:0 0 14px;color:var(--mut);font-size:12px}
+.fld{margin:0 0 12px}
+.fld label.l,.lbl{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:5px}
+.drop{display:block;border:2px dashed var(--line);border-radius:8px;padding:12px;text-align:center;cursor:pointer;color:var(--mut);font-size:12px;background:var(--bg1)}
+.drop:hover,.drop.over{border-color:var(--brand);color:var(--hd)}
+.drop input{display:block;position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.drop{position:relative}.drop:focus-within{border-color:var(--brand);outline:2px solid var(--brand);outline-offset:2px}
+.drop b{color:var(--hd)}
+input[type=text],select{width:100%;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg3);color:var(--tx);font:inherit}
+input[type=color]{width:44px;height:30px;border:0;background:none;padding:0}
+.row{display:flex;gap:8px;align-items:center}
+.row.sp{justify-content:space-between}
+.btn{background:var(--bg3);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;font:inherit;font-size:12px}
+.btn:hover{border-color:var(--brand)}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{flex:1;background:var(--bg3);color:var(--mut);border:0;padding:6px;cursor:pointer;font:inherit;font-size:12px}
+.seg button.on{background:var(--brand);color:#fff}
+.chk{list-style:none;margin:0;padding:0;font-size:12px}
+.chk li{display:flex;gap:8px;padding:4px 0;align-items:flex-start}
+.chk i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px;background:var(--mut)}
+.chk i.ok{background:var(--ok)}.chk i.warn{background:var(--warn)}.chk i.bad{background:var(--bad)}
+.hint{font-size:11px;color:var(--mut);margin-top:6px}
+</style>
+<div class="app">
+<aside class="side" aria-label="Preview controls">
+  <h1>Discord Profile Lens</h1>
+  <div class="seg" id="lang" role="group" aria-label="Language" style="max-width:120px;margin:6px 0 10px"><button type="button" data-v="en" lang="en">EN</button><button type="button" data-v="fr" lang="fr">FR</button></div>
+  <p class="sub">Load your avatar and banner. Nothing is uploaded anywhere, everything stays in your browser.</p>
+
+  <div class="fld"><label class="lbl" for="fAv">Avatar</label>
+    <label class="drop" id="dropAv"><input type="file" accept="image/*" id="fAv" aria-describedby="fmtAv"><b>Choose or drop</b> an image<br>square recommended</label>
+    <div class="row" style="justify-content:space-between;margin-top:6px"><span class="hint" id="avName" style="margin:0">Placeholder (none provided)</span><button class="btn" id="rstAv" type="button" aria-label="Remove avatar">Remove</button></div>
+    <div class="fmt" id="fmtAv"><b>Required format</b><br>Square 1:1 image, PNG, JPG or GIF (animated GIF: Nitro).<br>Size: Discord does not publish one. Recommended: 128 x 128 minimum, 512 x 512 to stay sharp.<br>Displayed as a circle.</div>
+  </div>
+
+  <div class="fld"><label class="lbl" for="fBn">Banner</label>
+    <label class="drop" id="dropBn"><input type="file" accept="image/*" id="fBn" aria-describedby="fmtBn"><b>Choose or drop</b> an image<br>680 x 240 minimum</label>
+    <div class="row" style="justify-content:space-between;margin-top:6px"><span class="hint" id="bnName" style="margin:0">None, solid color</span><button class="btn" id="rstBn" type="button" aria-label="Remove banner">Remove</button></div>
+    <div class="fmt" id="fmtBn"><b>Required format</b><br>Ratio 17:6, PNG, JPG or animated GIF.<br>Size: 680 x 240 minimum. Weight: under 10 MB.<br>Nitro only, according to the guides consulted.</div>
+  </div>
+
+  <details id="opts" open><summary>Settings</summary>
+  <div class="fld"><label class="lbl" for="cBn">Banner color (no image)</label><input type="color" id="cBn" value="#5865f2"></div>
+  <div class="fld"><label class="l" for="nm">Display name</label><input type="text" id="nm" value="Mon application"></div>
+  <div class="fld"><label class="l" for="un">Username</label><input type="text" id="un" value="monApplication"></div>
+  <div class="fld"><label class="l" for="sv">Server name</label><input type="text" id="sv" value="Mon serveur"></div>
+  <div class="fld row" style="justify-content:space-between"><label class="lbl" style="margin:0" for="ec">Embed color</label><input type="color" id="ec" value="#5865f2"></div>
+  <div class="fld"><label class="l" for="st">Status</label>
+    <select id="st"><option value="online">Online</option><option value="idle">Idle</option><option value="dnd">Do not disturb</option><option value="offline">Offline</option></select></div>
+  <div class="fld row" style="justify-content:space-between"><label class="lbl" style="margin:0" for="bot">BOT tag</label><input type="checkbox" id="bot" checked></div>
+
+  <div class="fld"><span class="lbl" id="lblShape">Server icon shape</span>
+    <div class="seg" id="shape" role="group" aria-labelledby="lblShape"><button type="button" data-v="circle">Circle</button><button type="button" data-v="squircle" class="on">Rounded</button></div></div>
+  <div class="fld"><span class="lbl" id="lblTheme">Theme</span>
+    <div class="themes" id="theme" role="group" aria-labelledby="lblTheme"><button data-v="light" type="button"><i style="background:#e3e5e8;box-shadow:inset 0 0 0 3px #e3e5e8,inset 0 0 0 6px #5865f2"></i>Light</button><button data-v="dark" type="button"><i style="background:#1e1f22;box-shadow:inset 0 0 0 3px #1e1f22,inset 0 0 0 6px #5865f2"></i>Dark</button><button data-v="noir" type="button"><i style="background:#0b0b0c;box-shadow:inset 0 0 0 3px #0b0b0c,inset 0 0 0 6px #5865f2"></i>Black</button><button data-v="violet" type="button"><i style="background:#211a33;box-shadow:inset 0 0 0 3px #211a33,inset 0 0 0 6px #8b6cf6"></i>Purple</button><button data-v="minuit" type="button"><i style="background:#0f1a2e;box-shadow:inset 0 0 0 3px #0f1a2e,inset 0 0 0 6px #4f8cff"></i>Midnight</button><button data-v="prune" type="button"><i style="background:#2d1b2e;box-shadow:inset 0 0 0 3px #2d1b2e,inset 0 0 0 6px #e0609a"></i>Plum</button></div>
+    <div class="hint">Saved in your browser (localStorage).</div></div>
+  <div class="fld"><span class="lbl" id="lblZoom">Zoom</span>
+    <div class="seg" id="zoom" role="group" aria-labelledby="lblZoom"><button type="button" data-v="1" class="on">1x</button><button type="button" data-v="1.5">1.5x</button><button type="button" data-v="2">2x</button></div></div>
+
+  </details>
+  <div class="fld"><span class="lbl">File checks</span><ul class="chk" id="checks" aria-live="polite" aria-label="File checks results"></ul></div>
+  <details class="note"><summary>Sources and limits</summary><p class="hint">Display sizes are CSS approximations, not a pixel-perfect copy of the Discord client. For the banner, 680 x 240 (17:6 ratio) is the minimum cited by Discord help pages, relayed by third-party guides. For the avatar, Discord does not publish a pixel size: 128 px and 512 px are common recommendations. Check against your real client.</p></details>
+</aside>
+
+<main id="main" tabindex="-1" style="padding:20px;min-width:0;overflow:auto">
+<nav class="tabs" id="tabs" aria-label="Preview sections"><span class="ind" id="ind"></span>
+  <button type="button" data-t="profile" class="on">Profile</button>
+  <button type="button" data-t="app">In the app</button>
+  <button type="button" data-t="server">Server</button>
+  <button type="button" data-t="legibility">Legibility</button>
+</nav>
+<div id="stage" role="region" aria-label="Preview" style="zoom:1">
+<style>
+.sec{margin:0 0 26px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--brand);color:#fff;padding:8px 12px;border-radius:6px;z-index:100;text-decoration:none;transition:top .15s}.skip:focus{top:8px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.sec h2{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0 0 10px;font-weight:700}
+.sec h2 em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400;margin-left:8px}
+.grid{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.av{position:relative;flex:none;border-radius:50%;background:var(--av) center/cover no-repeat,#5865f2;display:block}
+.av .dot{position:absolute;right:-2px;bottom:-2px;border-radius:50%;border:3px solid var(--bg2);background:var(--ok)}
+.av.s16{width:16px;height:16px}.av.s24{width:24px;height:24px}.av.s32{width:32px;height:32px}.av.s40{width:40px;height:40px}
+.av.s64{width:64px;height:64px}.av.s80{width:80px;height:80px}.av.s120{width:120px;height:120px}.av.s128{width:128px;height:128px}
+.av.s32 .dot{width:14px;height:14px;border-width:3px;right:-3px;bottom:-3px}
+.av.s40 .dot{width:16px;height:16px}
+.av.s80 .dot{width:24px;height:24px;border-width:5px;right:-4px;bottom:-4px}
+.av.s120 .dot{width:32px;height:32px;border-width:6px;right:0;bottom:0}
+.st-online{background:var(--ok)!important}.st-idle{background:var(--warn)!important}.st-dnd{background:var(--bad)!important}.st-offline{background:#80848e!important}
+.tag{display:inline-block;background:var(--brand);color:#fff;font-size:10px;font-weight:600;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:middle;line-height:14px}
+body:not(.isbot) .tag{display:none}
+.panel{background:var(--bg1);border-radius:8px;padding:14px 16px}
+.panel.list{background:var(--bg2);width:240px;padding:10px 8px}
+.msg{display:flex;gap:16px;padding:4px 0}
+.msg .nm{color:var(--hd);font-weight:500}
+.msg .ts{color:var(--mut);font-size:12px;margin-left:8px}
+.mem{display:flex;gap:12px;align-items:center;padding:6px 8px;border-radius:4px;color:var(--mut)}
+.mem:hover{background:var(--bg1)}
+.mem.me{color:var(--hd)}
+.mem .av .dot{border-color:var(--bg2)}
+.userbar{background:var(--bg3);padding:8px;display:flex;gap:8px;align-items:center;width:240px;border-radius:6px;margin-top:10px}
+.userbar .av .dot{border-color:var(--bg3)}
+.userbar .t{line-height:1.15}.userbar .t b{display:block;color:var(--hd);font-size:14px}.userbar .t span{font-size:12px;color:var(--mut)}
+.rail{display:flex;gap:12px;background:var(--bg3);padding:12px;border-radius:8px;align-items:center}
+.srv{width:48px;height:48px;background:var(--av) center/cover no-repeat,#5865f2;transition:border-radius .15s}
+.srv.circle{border-radius:50%}.srv.squircle{border-radius:16px}
+.srv.hov{border-radius:16px}
+.srv.dim{background:var(--bg2);display:flex;align-items:center;justify-content:center;color:var(--mut);font-weight:600;border-radius:50%}
+.pop{width:100%;max-width:340px;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.4);border:1px solid var(--line)}
+.pop .bn{aspect-ratio:17/6;background:var(--bn) center/cover no-repeat,var(--bncolor);position:relative}
+.pop .body{padding:0 16px 16px;position:relative}
+.pop .body .av{margin-top:-40px;border:6px solid var(--card);box-sizing:content-box;width:80px;height:80px;position:relative}
+.pop .body .av .dot{border-color:var(--card)}
+.pop .inner{background:var(--card2);border-radius:8px;padding:12px;margin-top:12px}
+.pop .av .dot{width:24px;height:24px;border-width:5px;right:-4px;bottom:-4px}
+.modal .av .dot{width:32px;height:32px;border-width:6px;right:0;bottom:0}
+.pop h3{margin:10px 0 0;font-size:20px;color:var(--hd);line-height:1.2}
+.pop .u{color:var(--tx);font-size:14px}
+.pop .small{font-size:12px;font-weight:700;color:var(--hd);text-transform:uppercase;margin-bottom:4px}
+.pop .p{font-size:14px;color:var(--tx)}
+.role{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12px;margin:0 4px 4px 0;color:var(--tx)}
+.modal{width:600px;max-width:100%;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.4);border:1px solid var(--line)}
+.modal .bn{aspect-ratio:17/6;background:var(--bn) center/cover no-repeat,var(--bncolor)}
+.modal .body{padding:0 20px 20px}
+.modal .top{display:flex;gap:16px;align-items:flex-end}
+.modal .av{margin-top:-60px;border:8px solid var(--card);box-sizing:content-box;width:120px;height:120px;flex:none}
+.modal .av .dot{border-color:var(--card)}
+.modal h3{margin:0;font-size:20px;color:var(--hd)}
+.ladder{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.ladder figure{margin:0;text-align:center;color:var(--mut);font-size:11px}
+.ladder figure .av{margin:0 auto 6px}
+.raw{position:relative;display:inline-block;background:var(--bg2);border-radius:8px;padding:10px}
+.raw .box{overflow:hidden;position:relative;width:256px;height:256px;background:var(--rawimg,var(--av)) center/cover no-repeat,#5865f2;border-radius:4px}
+.raw .circ{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.55);outline:2px dashed #fff;outline-offset:-2px;width:256px;height:256px}
+.bnraw{container-type:inline-size;position:relative;width:100%;max-width:340px;aspect-ratio:17/6;background:var(--bn) center/cover no-repeat,var(--bncolor);border-radius:4px;overflow:hidden}
+.bnraw .cover{position:absolute;left:4.7cqw;bottom:-11.7cqw;width:27cqw;height:27cqw;border-radius:50%;background:rgba(0,0,0,.55);outline:2px dashed #fff;outline-offset:-2px}
+.cap{font-size:11px;color:var(--mut);margin-top:6px;max-width:340px}
+.grid>*{min-width:0}
+.sec[data-tab]{display:none}.sec[data-tab].act{display:block}
+@keyframes in{from{opacity:0;transform:translate3d(calc(var(--dx,0)*28px),14px,0)}to{opacity:1;transform:none}}
+.av:not(.s16):not(.s20){cursor:pointer}.srv.shp{cursor:pointer}.mem,.dm .it{cursor:pointer}
+.floatpop{position:fixed;z-index:50;animation:in .22s cubic-bezier(.2,.7,.2,1) both}
+.floatpop .pop{max-width:340px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.fmt{margin:4px 0 0;padding:0;border:0;background:none;font-size:10.5px;line-height:1.45;color:var(--mut)}
+.fmt b{color:var(--mut);font-weight:600}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.themes button{display:flex;align-items:center;gap:8px;background:var(--bg3);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:6px 8px;cursor:pointer;font:inherit;font-size:12px;user-select:none;transition:border-color .2s,transform .15s}
+.themes button:hover{border-color:var(--brand)}.themes button:active{transform:scale(.97)}
+.themes button.on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.themes i{width:20px;height:20px;border-radius:50%;flex:none;border:1px solid rgba(127,127,127,.4)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;align-items:center;margin-top:8px}
+.tgrid label{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tgrid input[type=color]{width:34px;height:24px}
+.sec.act>h2{animation:in .4s cubic-bezier(.2,.7,.2,1) both}
+.sec.act .grid>*,.sec.act>.pop,.sec.act>.modal,.sec.act>.rail,.sec.act>.ladder,.sec.act>.raw,.sec.act>.cap{animation:in .5s cubic-bezier(.2,.7,.2,1) both}
+.sec.act .grid>*:nth-child(2){animation-delay:.08s}.sec.act .grid>*:nth-child(3){animation-delay:.16s}
+.sec.act:nth-of-type(2) h2,.sec.act~.sec.act h2{animation-delay:.1s}
+.sec.act~.sec.act .grid>*,.sec.act~.sec.act>.modal,.sec.act~.sec.act>.raw,.sec.act~.sec.act>.ladder{animation-delay:.18s}
+.ladder figure .av{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}.ladder figure:hover .av{transform:scale(1.18)}
+.pop,.modal,.panel,.rail,.raw{transition:transform .25s,box-shadow .25s}
+.pop:hover,.modal:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,0,0,.45)}
+.drop,.btn,.seg button{transition:border-color .2s,color .2s,background .2s,transform .15s}.btn:active{transform:scale(.96)}
+.srv{transition:border-radius .2s,transform .2s}.srv:hover{border-radius:16px;transform:translateY(-2px)}
+.av{transition:box-shadow .2s}
+.tabs{position:sticky;display:flex;gap:4px;overflow-x:auto;margin:0 0 18px;padding:4px;background:var(--bg2);border-radius:8px;position:sticky;top:8px;z-index:5;scrollbar-width:none}
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:0;width:0;background:var(--brand);border-radius:6px;box-shadow:0 2px 10px rgba(88,101,242,.45);transition:transform .35s cubic-bezier(.4,.1,.2,1),width .35s cubic-bezier(.4,.1,.2,1);pointer-events:none}
+.tabs button{position:relative;z-index:1;transition:color .25s;flex:1 0 auto;background:none;border:0;color:var(--mut);padding:8px 14px;border-radius:6px;cursor:pointer;font:inherit;font-weight:600;white-space:nowrap}
+.tabs button:hover{color:var(--hd)}.tabs button.on{color:#fff}
+.modal .top{flex-wrap:wrap}
+@media(max-width:520px){.modal .av{width:96px;height:96px;margin-top:-48px;border-width:6px}.modal .av .dot{width:26px;height:26px;border-width:5px}.userbar,.panel.list{width:100%}.grid{gap:16px}.raw .box{width:min(256px,70vw);height:min(256px,70vw)}}
+</style>
+
+<style>
+.chat{background:var(--bg1);border-radius:8px;padding:12px 0;width:100%;max-width:680px;overflow:hidden}
+.m{position:relative;padding:2px 16px 2px 72px;min-height:24px}
+.m:hover{background:rgba(127,127,127,.07)}
+.m>.av{position:absolute;left:16px;top:4px;z-index:1}
+.m:has(.ref)>.av{top:26px}
+.m.first{margin-top:16px}
+.mh{line-height:1.3}.mh .nm{color:var(--hd);font-weight:500}.mh .ts{color:var(--mut);font-size:12px;margin-left:8px}
+.tx{color:var(--tx);outline:none;word-break:break-word}
+.n-pink{color:#f0b3d6!important}.n-lilac{color:#e0b3ff!important}body.light .n-pink{color:#c2307a!important}body.light .n-lilac{color:#8a3ebd!important}
+.toast .tag{color:#fff}
+.mention{background:rgba(88,101,242,.3);color:#c9cdfb;border-radius:3px;padding:0 2px;font-weight:500}
+body.light .mention{color:#4752c4}
+.ref{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin:0 0 2px;position:relative}
+.ref::before{pointer-events:none;content:"";position:absolute;left:-40px;top:50%;width:30px;height:12px;border-left:2px solid var(--line);border-top:2px solid var(--line);border-top-left-radius:6px}
+.ref b{color:var(--hd);font-weight:500}
+.ref .cmd{color:var(--mut)}
+.divider{display:flex;align-items:center;gap:8px;margin:14px 16px 4px;font-size:12px;color:var(--mut);font-weight:600}
+.divider::before,.divider::after{content:"";flex:1;border-top:1px solid var(--line)}
+.embed{display:grid;gap:6px;margin-top:6px;max-width:432px;background:var(--bg2);border-left:4px solid var(--embed);border-radius:4px;padding:8px 14px 12px 12px}
+.embed .au{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--hd)}
+.embed .ti{font-weight:700;font-size:16px;color:#00a8fc}
+.embed .ds{font-size:14px;color:var(--tx)}
+.embed .fl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.embed .fl b{display:block;font-size:12px;color:var(--hd)}.embed .fl span{font-size:14px}
+.embed .ft{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.av.s20{width:20px;height:20px}
+.av.s24{position:relative}
+.av.s24 .dot{width:10px;height:10px;border-width:2px;right:-2px;bottom:-2px}
+.thread{width:100%;max-width:380px;background:var(--bg1);border-radius:8px;overflow:hidden}
+.thread .th{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--hd);font-weight:600}
+.thread .th svg{flex:none;color:var(--mut)}
+.thread .st0{padding:12px 16px;color:var(--mut);font-size:12px;border-bottom:1px solid var(--line)}
+.thread .st0 b{color:var(--hd)}
+.thread .bd{padding:6px 0 10px}
+.typing{display:flex;align-items:center;gap:8px;padding:6px 16px;font-size:12px;color:var(--mut)}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mut);margin-right:3px;animation:bl 1.2s infinite both}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.toast{width:100%;max-width:360px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.toast b{color:var(--hd);display:block}.toast span{font-size:13px;color:var(--mut)}
+.dm{background:var(--bg2);border-radius:8px;padding:8px;width:100%;max-width:280px}
+.dm .it{display:flex;gap:12px;align-items:center;padding:6px 8px;border-radius:4px;color:var(--mut)}
+.dm .it.on{background:var(--bg1);color:var(--hd)}
+.dm .it .av .dot{border-color:var(--bg2)}.dm .it.on .av .dot{border-color:var(--bg1)}
+.dm .it .tg{flex:1;min-width:0}.dm .it .tg b{display:block;font-weight:500;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm .it .tg small{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{background:var(--bad);color:#fff;font-size:11px;font-weight:700;border-radius:8px;min-width:16px;height:16px;padding:0 4px;display:inline-flex;align-items:center;justify-content:center}
+.vc{background:var(--bg2);border-radius:8px;padding:10px;width:100%;max-width:280px}
+.vc .ch{color:var(--mut);font-weight:600;font-size:14px;padding:4px 6px}
+.vc .us{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 24px;color:var(--mut)}
+.vc .us.speak .av{box-shadow:0 0 0 2px var(--ok)}
+.shell{border:1px solid var(--line);display:flex;background:var(--bg3);border-radius:8px;overflow:hidden;width:100%;max-width:640px;min-height:360px}
+.vr{width:72px;flex:none;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg3)}
+.vr .srv{position:relative;flex:none}
+.vr .sep{width:32px;border-top:2px solid var(--line);border-radius:1px}
+.vr .srv.sel::before,.state .srv.sel::before{content:"";position:absolute;left:-16px;top:50%;width:8px;height:40px;margin-top:-20px;background:var(--hd);border-radius:0 4px 4px 0}
+.vr .srv.unr::before,.state .srv.unr::before{content:"";position:absolute;left:-16px;top:50%;width:8px;height:8px;margin-top:-4px;background:var(--hd);border-radius:0 4px 4px 0}
+.vr .srv .badge{position:absolute;right:-4px;bottom:-4px;border:3px solid var(--bg3);box-sizing:content-box}
+.chs{flex:1;min-width:0;background:var(--bg2);display:flex;flex-direction:column}
+.chs .sh{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--hd);font-weight:700;display:flex;align-items:center;gap:8px}
+.chs .sh .av{border-radius:50%}
+.chs .cl{padding:10px 8px;flex:1}
+.chs .cl div{padding:5px 8px;border-radius:4px;color:var(--mut)}
+.chs .cl div.on{background:var(--bg1);color:var(--hd)}
+.chs .userbar{width:auto;margin:0;border-radius:0}
+.states{display:flex;gap:28px;flex-wrap:wrap}
+.state{text-align:center;font-size:11px;color:var(--mut);padding-left:16px}
+.state .srv{margin:0 auto 8px;position:relative}
+.sizes{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.sizes figure{margin:0;text-align:center;font-size:11px;color:var(--mut)}
+.sizes .srv{margin:0 auto 6px}
+.auth{width:100%;max-width:420px;background:var(--bg1);border-radius:8px;padding:24px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.auth h3{margin:12px 0 2px;font-size:20px;color:var(--hd)}.auth p{margin:0 0 14px;color:var(--mut)}
+.auth .perm{text-align:left;background:var(--bg2);border-radius:6px;padding:10px 12px;margin:0 0 14px;font-size:13px}
+.auth .perm div{padding:2px 0}.auth .perm div::before{content:"+ ";color:var(--ok);font-weight:700}
+.auth .bt{display:flex;gap:8px;justify-content:flex-end}
+.auth .bt span{padding:8px 16px;border-radius:4px;font-weight:600}
+.auth .bt .a{background:var(--brand);color:#fff}.auth .bt .c{color:var(--tx)}
+.inv{width:100%;max-width:432px;background:var(--bg2);border-radius:8px;padding:16px;border:1px solid var(--line)}
+.inv .lb{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.inv .rw{display:flex;gap:14px;align-items:center}
+.inv .rw .nf{flex:1;min-width:0}.inv .rw b{display:block;color:var(--hd);font-size:16px}.inv .rw span{font-size:12px;color:var(--mut)}
+.inv .go{background:var(--ok);color:#fff;padding:8px 16px;border-radius:4px;font-weight:600;flex:none}
+@media(max-width:520px){.m{padding-left:64px}.m>.av{left:12px}.ref::before{left:-36px;width:26px}.shell{flex-direction:row}.vr{width:60px}}
+</style>
+<section class="sec" data-tab="profile"><h2>Profile card <em>click the avatar: banner 340 x 120, avatar 80</em></h2>
+<div class="grid">
+  <div class="pop">
+    <div class="bn"></div>
+    <div class="body">
+      <span class="av st-wrap"><span class="dot st"></span></span>
+      <h3><span class="dn">My application</span><span class="tag">BOT</span></h3>
+      <div class="u"><span class="unn">myApplication</span></div>
+      <div class="inner">
+        <div class="small">About me</div>
+        <div class="p">Application description.</div>
+        <div class="small" style="margin-top:10px">Roles</div>
+        <span class="role">Application</span><span class="role">Bot</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="bnraw"><div class="cover"></div></div>
+    <div class="cap">Banner alone with the area covered by the avatar (dotted circle, border included). Avoid important details in the bottom left corner.</div>
+  </div>
+</div></section>
+
+<section class="sec" data-tab="profile"><h2>Full profile <em>banner 600 x 212, avatar 120 (approximation)</em></h2>
+<div class="modal">
+  <div class="bn"></div>
+  <div class="body">
+    <div class="top">
+      <span class="av st-wrap"><span class="dot st"></span></span>
+      <div style="padding-bottom:6px"><h3><span class="dn">My application</span><span class="tag">BOT</span></h3><div style="color:var(--mut)" class="unn">myApplication</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" data-tab="app"><h2>Bot messages <em>editable texts: click to type</em></h2>
+<div class="chat">
+  <div class="divider">December 9, 2026</div>
+  <div class="m first"><span class="av s40" style="background:#eb459e"></span>
+    <div class="mh"><span class="nm n-pink">Théo</span><span class="ts">Today at 19:12</span></div>
+    <div class="tx" contenteditable="true"><span class="mention">@<span class="dn">My application</span></span> can you give me this week's summary?</div></div>
+
+  <div class="m first"><span class="av s40 st-wrap"></span>
+    <div class="ref"><span class="av s16" style="background:#eb459e"></span><b>Théo</b><span class="cmd">/summary week</span></div>
+    <div class="mh"><span class="nm dn">My application</span><span class="tag">BOT</span><span class="ts">Today at 19:13</span></div>
+    <div class="tx" contenteditable="true">Here is your summary.</div></div>
+  <div class="m"><div class="tx" contenteditable="true">3 tasks completed this week.</div></div>
+  <div class="m"><div class="tx" contenteditable="true">2 tasks are pending.</div></div>
+
+  <div class="divider">Later</div>
+  <div class="m first"><span class="av s40 st-wrap"></span>
+    <div class="mh"><span class="nm dn">My application</span><span class="tag">BOT</span><span class="ts">Today at 19:40</span></div>
+    <div class="tx" contenteditable="true">Weekly summary:</div>
+    <div class="embed">
+      <div class="au"><span class="av s24"></span><span class="dn">My application</span></div>
+      <div class="ti">Weekly summary</div>
+      <div class="ds" contenteditable="true">5 tasks tracked, 3 done, 2 pending.</div>
+      <div class="fl"><div><b>Period</b><span>This week</span></div><div><b>Status</b><span>Up to date</span></div></div>
+      <div class="ft"><span class="av s20"></span><span><span class="dn">My application</span> · Today at 19:40</span></div>
+    </div></div>
+</div>
+<div class="cap" style="max-width:680px">Shows the bot as a message group (avatar shown once), replying to a command (16 px), and in an embed (24 px as author, 20 px in footer). The sizes of the last two are approximations.</div>
+</section>
+
+<section class="sec" data-tab="app"><h2>Thread and notification <em>the bot sends several messages in a row</em></h2>
+<div class="grid">
+  <div class="thread">
+    <div class="th"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.99 3.16A1 1 0 1 0 9 2.84L8.15 8H4a1 1 0 0 0 0 2h3.82l-.67 4H3a1 1 0 1 0 0 2h3.82l-.8 4.84a1 1 0 0 0 1.98.32L8.85 16h4.97l-.8 4.84a1 1 0 0 0 1.98.32L15.85 16H20a1 1 0 1 0 0-2h-3.82l.67-4H21a1 1 0 1 0 0-2h-3.82l.8-4.84a1 1 0 1 0-1.98-.32L15.15 8h-4.97l.81-4.84ZM14.15 14l.67-4H9.85l-.67 4h4.97Z"/></svg><span>Weekly planning</span></div>
+    <div class="st0">Thread started by <b>Théo</b></div>
+    <div class="bd">
+      <div class="m first"><span class="av s40" style="background:#eb459e"></span><div class="mh"><span class="nm n-pink">Théo</span><span class="ts">19:41</span></div><div class="tx" contenteditable="true">We're tracking the planning here.</div></div>
+      <div class="m first"><span class="av s40 st-wrap"></span><div class="mh"><span class="nm dn">My application</span><span class="tag">BOT</span><span class="ts">19:41</span></div><div class="tx" contenteditable="true">Thread open. Data loaded.</div></div>
+      <div class="m"><div class="tx" contenteditable="true">5 items scheduled this week.</div></div>
+      <div class="m"><div class="tx" contenteditable="true">Next step: validation.</div></div>
+    </div>
+    <div class="typing"><i></i><i></i><i></i><span><b class="dn" style="color:var(--hd);font-weight:600">My application</b> is typing...</span></div>
+  </div>
+  <div style="display:grid;gap:14px;width:100%;max-width:360px">
+    <div class="toast"><span class="av s40 st-wrap"></span><div><b><span class="dn">My application</span> <span class="tag" style="margin-left:2px">BOT</span></b><span>A new update is available.</span></div></div>
+    <div class="toast"><span class="av s40 st-wrap"></span><div><b><span class="dn">My application</span></b><span>Your sync is complete.</span></div></div>
+    <div class="cap">Notifications, layout approximation.</div>
+  </div>
+</div></section>
+
+<section class="sec" data-tab="app"><h2>Direct messages and voice <em>32 px in the list, 24 px in voice</em></h2>
+<div class="grid">
+  <div class="dm">
+    <div class="lbl" style="font-size:11px;color:var(--mut);padding:2px 8px 6px;font-weight:700;text-transform:uppercase">Direct messages</div>
+    <div class="it on"><span class="av s32 st-wrap"></span><div class="tg"><b><span class="dn">My application</span><span class="tag">BOT</span></b><small>Your request is ready</small></div><span class="badge">2</span></div>
+    <div class="it"><span class="av s32" style="background:#3ba55d"></span><div class="tg"><b>Margaux</b><small>See you tomorrow?</small></div></div>
+    <div class="it"><span class="av s32" style="background:#eb459e"></span><div class="tg"><b>Théo</b><small>Thanks for the help</small></div></div>
+  </div>
+  <div class="vc">
+    <div class="ch">General voice</div>
+    <div class="us speak"><span class="av s24"></span><span class="dn" style="color:var(--hd)">My application</span><span class="tag">BOT</span></div>
+    <div class="us"><span class="av s24" style="background:#3ba55d"></span>Margaux</div>
+    <div class="us"><span class="av s24" style="background:#eb459e"></span>Théo</div>
+  </div>
+</div></section>
+
+<section class="sec" data-tab="app"><h2>Simple messages, members and user bar  <em>message 40, member list 32, user bar 32</em></h2>
+<div class="grid">
+  <div class="panel" style="width:100%;max-width:420px">
+    <div class="msg"><span class="av s40 st-wrap" style="--n:1"><span class="dot st"></span></span><div><span class="nm"><span class="dn">My application</span></span><span class="tag">BOT</span><span class="ts">Today at 19:14</span><div>Welcome to the server.</div></div></div>
+    <div class="msg"><span class="av s40" style="background:#3ba55d"></span><div><span class="nm n-lilac">Margaux</span><span class="ts">Today at 19:15</span><div>Thanks for the welcome.</div></div></div>
+  </div>
+  <div>
+    <div class="panel list">
+      <div class="lbl" style="font-size:11px;color:var(--mut);padding:0 8px 6px;font-weight:700;text-transform:uppercase">Online, 3</div>
+      <div class="mem me"><span class="av s32 st-wrap"><span class="dot st"></span></span><span><span class="dn">My application</span><span class="tag">BOT</span></span></div>
+      <div class="mem"><span class="av s32" style="background:#3ba55d"></span>Margaux</div>
+      <div class="mem"><span class="av s32" style="background:#eb459e"></span>Théo</div>
+    </div>
+    <div class="userbar"><span class="av s32 st-wrap"><span class="dot st"></span></span><div class="t"><b class="dn">My application</b><span class="unn">myApplication</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec" data-tab="server"><h2>Icon states <em>rest, hover, selected, notification (48 px)</em></h2>
+<div class="states">
+  <div class="state"><div class="srv shp"></div>Rest</div>
+  <div class="state"><div class="srv shp hov"></div>Hover</div>
+  <div class="state"><div class="srv shp hov sel"></div>Selected</div>
+  <div class="state"><div class="srv shp unr"></div>Unread</div>
+</div>
+<div class="cap">Rest follows the shape chosen in settings. Hover and selected switch to a rounded square: this is my approximation of Discord behavior, to confirm on your client.</div>
+</section>
+
+<section class="sec" data-tab="server"><h2>Overview <em>server bar, channels, user bar</em></h2>
+<div class="shell">
+  <div class="vr">
+    <div class="srv dim">D</div><div class="sep"></div>
+    <div class="srv shp hov sel"></div>
+    <div class="srv shp unr"></div>
+    <div class="srv dim" style="background:#3ba55d;color:#fff">J</div>
+    <div class="srv dim">+</div>
+  </div>
+  <div class="chs">
+    <div class="sh"><span class="av s24"></span><span class="svn">My server</span></div>
+    <div class="cl"><div># welcome</div><div class="on"># general</div><div># announcements</div><div># help</div></div>
+    <div class="userbar"><span class="av s32 st-wrap"><span class="dot st"></span></span><div class="t"><b class="dn">My application</b><span class="unn">myApplication</span></div></div>
+  </div>
+</div>
+<div class="cap" style="max-width:640px">Shows whether the logo stands out among other servers and at the top of the channel list (24 px).</div>
+</section>
+
+<section class="sec" data-tab="server"><h2>Icon sizes <em>24, 32, 48, 64, 96 px (approximations)</em></h2>
+<div class="sizes" id="ssizes"></div>
+</section>
+
+<section class="sec" data-tab="server"><h2>Bot authorization and invite <em>generic mockups, not the exact Discord layout</em></h2>
+<div class="grid">
+  <div class="auth">
+    <span class="av s80 st-wrap" style="margin:0 auto"></span>
+    <h3><span class="dn">My application</span><span class="tag">BOT</span></h3>
+    <p>wants to join a server</p>
+    <div class="perm"><div>Send messages</div><div>Read message history</div><div>Use commands</div></div>
+    <div class="bt"><span class="c">Cancel</span><span class="a">Authorize</span></div>
+  </div>
+  <div class="inv">
+    <div class="lb">You've been invited to join a server</div>
+    <div class="rw"><div class="srv shp" style="width:64px;height:64px;border-radius:16px;flex:none"></div><div class="nf"><b class="svn">My server</b><span>342 online · 1,204 members</span></div><div class="go">Join</div></div>
+  </div>
+</div></section>
+
+<section class="sec" data-tab="legibility"><h2>Legibility scale <em>16, 24, 32, 40, 64, 80, 128 px</em></h2>
+<div class="ladder" id="ladder"></div></section>
+
+<section class="sec" data-tab="legibility"><h2>Circular crop <em>what stays visible of the source image</em></h2>
+<div class="raw"><div class="box"><div class="circ"></div></div></div>
+<div class="cap">Corners outside the circle are lost. The image is center-cropped (cover) in this preview. Discord crops at upload time.</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement,body=document.body;
+var FR={"Discord avatar and banner preview": "Preview avatar et bannière Discord", "Load your avatar and banner. Nothing is uploaded anywhere, everything stays in your browser.": "Charge ton avatar et ta bannière. Rien n'est envoyé nulle part, tout reste dans ton navigateur.", "Choose or drop": "Choisir ou déposer", "an image": "une image", "square recommended": "carrée conseillée", "Placeholder (none provided)": "Placeholder (non fourni)", "Remove": "Retirer", "Required format": "Format requis", "Square 1:1 image, PNG, JPG or GIF (animated GIF: Nitro).": "Image carrée 1:1, PNG, JPG ou GIF (GIF animé : Nitro).", "Size: Discord does not publish one. Recommended: 128 x 128 minimum, 512 x 512 to stay sharp.": "Taille : Discord n'en publie pas. Recommandé : 128 x 128 minimum, 512 x 512 pour rester net.", "Displayed as a circle.": "Affiché en cercle.", "Banner": "Bannière", "680 x 240 minimum": "680 x 240 minimum", "None, solid color": "Aucune, couleur unie", "Ratio 17:6, PNG, JPG or animated GIF.": "Ratio 17:6, PNG, JPG ou GIF animé.", "Size: 680 x 240 minimum. Weight: under 10 MB.": "Taille : 680 x 240 minimum. Poids : moins de 10 Mo.", "Nitro only, according to the guides consulted.": "Réservé à Nitro, d'après les guides consultés.", "Settings": "Réglages", "Banner color (no image)": "Couleur de bannière (sans image)", "Display name": "Nom affiché", "Username": "Pseudo", "Server name": "Nom du serveur", "Embed color": "Couleur des embeds", "Status": "Statut", "Online": "En ligne", "Idle": "Inactif", "Do not disturb": "Ne pas déranger", "Offline": "Hors ligne", "BOT tag": "Étiquette BOT", "Server icon shape": "Forme icône de serveur", "Circle": "Cercle", "Rounded": "Arrondi", "Theme": "Thème", "Light": "Clair", "Dark": "Sombre", "Black": "Noir", "Purple": "Violet", "Midnight": "Minuit", "Plum": "Prune", "Saved in your browser (localStorage).": "Enregistré dans ton navigateur (localStorage).", "Zoom": "Loupe", "File checks": "Contrôles des fichiers", "Sources and limits": "Sources et limites", "Display sizes are CSS approximations, not a pixel-perfect copy of the Discord client. For the banner, 680 x 240 (17:6 ratio) is the minimum cited by Discord help pages, relayed by third-party guides. For the avatar, Discord does not publish a pixel size: 128 px and 512 px are common recommendations. Check against your real client.": "Les tailles d'affichage sont des approximations CSS, pas une copie pixel par pixel du client Discord. Pour la bannière, 680 x 240 (ratio 17:6) est le minimum cité par les pages d'aide Discord, relayé par des guides tiers. Pour l'avatar, Discord ne publie pas de taille en pixels : 128 px et 512 px sont des recommandations courantes. À recouper avec ton vrai client.", "Profile": "Profil", "In the app": "Dans l'app", "Server": "Serveur", "Legibility": "Lisibilité", "Profile card": "Carte de profil", "click the avatar: banner 340 x 120, avatar 80": "clic sur l'avatar : bannière 340 x 120, avatar 80", "My application": "Mon application", "myApplication": "monApplication", "About me": "À propos de moi", "Application description.": "Description de l'application.", "Roles": "Rôles", "Banner alone with the area covered by the avatar (dotted circle, border included). Avoid important details in the bottom left corner.": "Bannière seule avec la zone masquée par l'avatar (cercle en pointillés, avec sa bordure). Évite les détails importants dans le coin bas gauche.", "Full profile": "Profil complet", "banner 600 x 212, avatar 120 (approximation)": "bannière 600 x 212, avatar 120 (approximation)", "Bot messages": "Messages du bot", "editable texts: click to type": "textes modifiables : clique dessus pour écrire", "December 9, 2026": "9 décembre 2026", "Today at 19:12": "Aujourd'hui à 19:12", "Today at 19:13": "Aujourd'hui à 19:13", "Today at 19:14": "Aujourd'hui à 19:14", "Today at 19:15": "Aujourd'hui à 19:15", "Today at 19:40": "Aujourd'hui à 19:40", "· Today at 19:40": "· Aujourd'hui à 19:40", "can you give me this week's summary?": "peux-tu me donner le résumé de la semaine ?", "/summary week": "/resume semaine", "Here is your summary.": "Voici ton résumé.", "3 tasks completed this week.": "3 tâches terminées cette semaine.", "2 tasks are pending.": "2 tâches sont en attente.", "Later": "Plus tard", "Weekly summary:": "Résumé de la semaine :", "Weekly summary": "Résumé hebdomadaire", "5 tasks tracked, 3 done, 2 pending.": "5 tâches suivies, 3 terminées, 2 en attente.", "Period": "Période", "This week": "Cette semaine", "Up to date": "À jour", "Shows the bot as a message group (avatar shown once), replying to a command (16 px), and in an embed (24 px as author, 20 px in footer). The sizes of the last two are approximations.": "Montre le bot en groupe de messages (avatar affiché une seule fois), en réponse à une commande (16 px), et dans un embed (24 px en auteur, 20 px en pied). Les tailles de ces deux derniers sont des approximations.", "Thread and notification": "Fil de discussion et notification", "the bot sends several messages in a row": "le bot envoie plusieurs messages d'affilée", "Weekly planning": "Planning de la semaine", "Thread started by": "Fil créé par", "We're tracking the planning here.": "On suit le planning ici.", "Thread open. Data loaded.": "Fil ouvert. Données chargées.", "5 items scheduled this week.": "5 éléments planifiés cette semaine.", "Next step: validation.": "Prochaine étape : validation.", "is typing...": "est en train d'écrire...", "A new update is available.": "Une nouvelle mise à jour est disponible.", "Your sync is complete.": "Votre synchronisation est terminée.", "Notifications, layout approximation.": "Notifications, approximation de la mise en page.", "Direct messages and voice": "Messages privés et vocal", "32 px in the list, 24 px in voice": "32 px en liste, 24 px en vocal", "Direct messages": "Messages privés", "Your request is ready": "Votre demande est prête", "See you tomorrow?": "On se voit demain ?", "Thanks for the help": "Merci pour le coup de main", "General voice": "Vocal général", "Simple messages, members and user bar": "Messages simples, membres et barre utilisateur", "message 40, member list 32, user bar 32": "message 40, liste de membres 32, barre utilisateur 32", "Welcome to the server.": "Bienvenue sur le serveur.", "Thanks for the welcome.": "Merci pour l'accueil.", "Online, 3": "En ligne, 3", "Icon states": "États de l'icône", "rest, hover, selected, notification (48 px)": "repos, survol, sélection, notification (48 px)", "Rest": "Repos", "Hover": "Survol", "Selected": "Sélectionné", "Unread": "Non lu", "Rest follows the shape chosen in settings. Hover and selected switch to a rounded square: this is my approximation of Discord behavior, to confirm on your client.": "Le repos suit la forme choisie dans les réglages. Survol et sélection passent en carré arrondi : c'est mon approximation du comportement de Discord, à confirmer sur ton client.", "Overview": "Vue d'ensemble", "server bar, channels, user bar": "barre de serveurs, salons, barre utilisateur", "My server": "Mon serveur", "# welcome": "# accueil", "# general": "# général", "# announcements": "# annonces", "# help": "# aide", "Shows whether the logo stands out among other servers and at the top of the channel list (24 px).": "Montre si le logo ressort bien entre les autres serveurs et en tête de la liste de salons (24 px).", "Icon sizes": "Tailles de l'icône", "24, 32, 48, 64, 96 px (approximations)": "24, 32, 48, 64, 96 px (approximations)", "Bot authorization and invite": "Ajout du bot et invitation", "generic mockups, not the exact Discord layout": "maquettes génériques, pas la mise en page exacte de Discord", "wants to join a server": "veut rejoindre un serveur", "Send messages": "Envoyer des messages", "Read message history": "Lire l'historique des messages", "Use commands": "Utiliser les commandes", "Cancel": "Annuler", "Authorize": "Autoriser", "You've been invited to join a server": "Tu as été invité à rejoindre un serveur", "342 online · 1,204 members": "342 en ligne · 1 204 membres", "Join": "Rejoindre", "Legibility scale": "Échelle de lisibilité", "Circular crop": "Recadrage circulaire", "what stays visible of the source image": "ce qui reste visible de l'image source", "Corners outside the circle are lost. The image is center-cropped (cover) in this preview. Discord crops at upload time.": "Les coins hors du cercle sont perdus. L'image est recadrée au centre (cover) dans cette preview. Le recadrage dans Discord se fait à l'envoi.", "Skip to content": "Aller au contenu", "Preview controls": "Contrôles de la preview", "Preview sections": "Sections de la preview", "Preview": "Aperçu", "Language": "Langue", "Remove avatar": "Retirer l'avatar", "Remove banner": "Retirer la bannière", "Editable message text": "Texte de message modifiable", "File checks results": "Résultats des contrôles", "Avatar of {0}": "Avatar de {0}", "Show profile card of {0}": "Afficher la carte de profil de {0}", "Profile card of {0}": "Carte de profil de {0}", "Server icon of {0}": "Icône du serveur {0}", "Select server {0}": "Sélectionner le serveur {0}", "Unnamed": "Sans nom", "username": "pseudo", "This page needs JavaScript to preview your images.": "Cette page nécessite JavaScript pour prévisualiser vos images.", "Preview your Discord avatar, banner and server icon at every size. Runs fully in your browser.": "Prévisualisez votre avatar, bannière et icône de serveur Discord à toutes les tailles. Fonctionne entièrement dans votre navigateur.", "KB": "Ko", "MB": "Mo", "Avatar: no file, placeholder shown": "Avatar : aucun fichier, placeholder affiché", "Avatar: {0} x {1} px, {2}": "Avatar : {0} x {1} px, {2}", "Type {0}": "Type {0}", "Type {0}: not listed (PNG, JPG, GIF expected)": "Type {0} : non listé (PNG, JPG, GIF attendus)", "Square format": "Format carré", "Not square, ratio {0}: crop needed": "Non carré, ratio {0} : recadrage nécessaire", "512 px or more: sharp on dense screens": "512 px ou plus : net sur écrans denses", "Between 128 and 511 px: fine, may blur when large": "Entre 128 et 511 px : correct, flou possible en grand", "Under 128 px: too small": "Moins de 128 px : trop petit", "Banner: none, solid color shown": "Bannière : aucune, couleur unie affichée", "Banner: {0} x {1} px, {2}": "Bannière : {0} x {1} px, {2}", "File size under 10 MB": "Poids sous 10 Mo", "File size 10 MB or more": "Poids de 10 Mo ou plus", "At least 680 x 240": "Au moins 680 x 240", "Under 680 x 240": "Sous 680 x 240", "Ratio {0} (target 17:6 = {1})": "Ratio {0} (cible 17:6 = {1})", "Ratio {0} (target 17:6 = {1}): edges cropped": "Ratio {0} (cible 17:6 = {1}) : bords recadrés"};
+var LANG="en",LKEY="dpv-lang",ORIG=new WeakMap();
+function T(s){var a=[].slice.call(arguments,1),o=(LANG==="fr"&&FR[s])||s;return o.replace(/\{(\d)\}/g,function(_,i){return a[+i]})}
+var DEF={en:{nm:"My application",un:"myApplication",sv:"My server"},fr:{nm:"Mon application",un:"monApplication",sv:"Mon serveur"}};
+var def="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" fill="#5865f2"/><text x="64" y="86" font-family="Arial" font-size="64" font-weight="700" fill="#fff" text-anchor="middle">M</text></svg>');
+var info={av:null,bn:null};
+function setAv(url){root.style.setProperty("--av",'url("'+(url||def)+'")')}
+function setBn(url){root.style.setProperty("--bn",url?'url("'+url+'")':"none")}
+setAv(null);setBn(null);
+
+var SS=$("#ssizes");[24,32,48,64,96].forEach(function(n){var f=document.createElement("figure");f.innerHTML='<div class="srv shp" style="width:'+n+'px;height:'+n+'px"></div>'+n+' px';SS.appendChild(f)});
+var L=$("#ladder");[16,24,32,40,64,80,128].forEach(function(n){var f=document.createElement("figure");f.innerHTML='<span class="av" style="width:'+n+'px;height:'+n+'px"></span>'+n+' px';L.appendChild(f)});
+
+function status(){var v=$("#st").value;$$(".st").forEach(function(d){d.className="dot st st-"+v})}
+function names(){
+  $$(".svn").forEach(function(e){e.textContent=$("#sv").value||T("Server")});
+  $$(".dn").forEach(function(e){e.textContent=$("#nm").value||T("Unnamed")});
+  $$(".unn").forEach(function(e){e.textContent=$("#un").value||T("username")});
+  a11y();
+}
+function readImg(file,cb){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){cb(u,im.naturalWidth,im.naturalHeight,file)};im.onerror=function(){cb(null)};im.src=u}
+function kb(n){return n>1048576?(n/1048576).toFixed(1)+" "+T("MB"):Math.round(n/1024)+" "+T("KB")}
+function labels(){$("#avName").textContent=info.av?info.av.name:T("Placeholder (none provided)");$("#bnName").textContent=info.bn?info.bn.name:T("None, solid color")}
+function checks(){
+  var ul=$("#checks"),h="",okT=/^image\/(png|jpeg|gif)$/;
+  function li(c,t){h+='<li><i class="'+c+'"></i><span>'+t+'</span></li>'}
+  if(!info.av)li("",T("Avatar: no file, placeholder shown"));
+  else{var a=info.av,sq=a.w===a.h,mn=Math.min(a.w,a.h);
+    li("ok",T("Avatar: {0} x {1} px, {2}",a.w,a.h,kb(a.size)));
+    li(okT.test(a.type)?"ok":"warn",okT.test(a.type)?T("Type {0}",a.type):T("Type {0}: not listed (PNG, JPG, GIF expected)",a.type));
+    li(sq?"ok":"warn",sq?T("Square format"):T("Not square, ratio {0}: crop needed",(a.w/a.h).toFixed(2)));
+    li(mn>=512?"ok":mn>=128?"warn":"bad",mn>=512?T("512 px or more: sharp on dense screens"):mn>=128?T("Between 128 and 511 px: fine, may blur when large"):T("Under 128 px: too small"));}
+  if(!info.bn)li("",T("Banner: none, solid color shown"));
+  else{var b=info.bn,r=b.w/b.h,t=17/6,rok=Math.abs(r-t)<0.05;
+    li("ok",T("Banner: {0} x {1} px, {2}",b.w,b.h,kb(b.size)));
+    li(okT.test(b.type)?"ok":"warn",okT.test(b.type)?T("Type {0}",b.type):T("Type {0}: not listed (PNG, JPG, GIF expected)",b.type));
+    li(b.size<10485760?"ok":"bad",b.size<10485760?T("File size under 10 MB"):T("File size 10 MB or more"));
+    li(b.w>=680&&b.h>=240?"ok":"bad",b.w>=680&&b.h>=240?T("At least 680 x 240"):T("Under 680 x 240"));
+    li(rok?"ok":"warn",rok?T("Ratio {0} (target 17:6 = {1})",r.toFixed(2),t.toFixed(2)):T("Ratio {0} (target 17:6 = {1}): edges cropped",r.toFixed(2),t.toFixed(2)));}
+  ul.innerHTML=h;
+}
+function wire(inp,drop,key,set){
+  function take(f){if(!f||!/^image\//.test(f.type))return;
+    readImg(f,function(u,w,h,file){if(!u)return;info[key]={w:w,h:h,size:file.size,type:file.type,name:file.name};set(u);
+      if(key==="av")root.style.setProperty("--rawimg",'url("'+u+'")');
+      labels();checks();});}
+  inp.addEventListener("change",function(){take(inp.files[0])});
+  ["dragenter","dragover"].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove("over")})});
+  drop.addEventListener("drop",function(ev){take(ev.dataTransfer.files[0])});
+}
+wire($("#fAv"),$("#dropAv"),"av",setAv);
+wire($("#fBn"),$("#dropBn"),"bn",setBn);
+$("#rstAv").onclick=function(){info.av=null;setAv(null);root.style.removeProperty("--rawimg");$("#fAv").value="";labels();checks()};
+$("#rstBn").onclick=function(){info.bn=null;setBn(null);$("#fBn").value="";labels();checks()};
+$("#cBn").oninput=function(e){root.style.setProperty("--bncolor",e.target.value)};
+$("#ec").oninput=function(e){root.style.setProperty("--embed",e.target.value)};
+["nm","un","sv"].forEach(function(k){$("#"+k).oninput=function(){this.dataset.d=1;names()}});
+$("#st").onchange=status;
+$("#bot").onchange=function(e){body.classList.toggle("isbot",e.target.checked)};
+body.classList.add("isbot");
+function pressed(id,v){$$("#"+id+" button").forEach(function(b){var on=b.dataset.v===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")})}
+function seg(id,fn){$$("#"+id+" button").forEach(function(b){b.onclick=function(){pressed(id,b.dataset.v);fn(b.dataset.v)}})}
+
+var PRE={light:{B:"#e3e5e8",tx:"#313338",brand:"#5865f2",L:1},dark:{B:"#1e1f22",tx:"#dbdee1",brand:"#5865f2"},noir:{B:"#0b0b0c",tx:"#e6e6e6",brand:"#5865f2"},violet:{B:"#211a33",tx:"#e6dff7",brand:"#8b6cf6"},minuit:{B:"#0f1a2e",tx:"#d9e4f7",brand:"#4f8cff"},prune:{B:"#2d1b2e",tx:"#f3dff0",brand:"#e0609a"}};
+var KEY="dpv-theme",TH="dark";
+function h2r(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+function mix(a,b,t){var x=h2r(a),y=h2r(b);return"#"+x.map(function(v,i){return Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")}).join("")}
+function applyTheme(){var c=PRE[TH]||PRE.dark,L=!!c.L,st=root.style,B=c.B,W="#ffffff",K="#000000";
+  var bg2=L?mix(B,W,.55):mix(B,W,.06),bg1=L?W:mix(B,W,.1);
+  st.setProperty("--bg3",B);st.setProperty("--bg2",bg2);st.setProperty("--bg1",bg1);
+  st.setProperty("--side",L?mix(B,K,.07):mix(B,K,.35));
+  st.setProperty("--tx",c.tx);st.setProperty("--brand",c.brand);
+  st.setProperty("--card",L?W:mix(B,K,.4));st.setProperty("--card2",L?bg2:B);
+  st.setProperty("--hd",mix(c.tx,L?K:W,.6));st.setProperty("--mut",mix(c.tx,bg1,.42));st.setProperty("--line",mix(bg1,c.tx,.18));
+  body.classList.toggle("light",L);pressed("theme",TH);
+  var m=$('meta[name="theme-color"]');if(m)m.content=B;}
+function saveTheme(){try{localStorage.setItem(KEY,JSON.stringify({preset:TH}))}catch(e){}}
+var hasSaved=false;
+try{var sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&PRE[sv.preset]){TH=sv.preset;hasSaved=true}}catch(e){}
+if(!hasSaved&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)TH="light";
+seg("theme",function(v){TH=v;applyTheme();saveTheme()});
+applyTheme();
+seg("zoom",function(v){$("#stage").style.zoom=v});
+seg("shape",function(v){$$(".srv.shp:not(.hov)").forEach(function(e){e.classList.remove("circle","squircle");e.classList.add(v)})});
+pressed("shape","squircle");pressed("zoom","1");
+$$(".srv.shp:not(.hov)").forEach(function(e){e.classList.add("squircle")});
+$$(".av.st-wrap, .av.s32, .av.s40").forEach(function(a){if(!a.querySelector(".dot")&&a.classList.contains("st-wrap"))a.innerHTML='<span class="dot st"></span>'});
+
+var cur=-1,order=["profile","app","server","legibility"];
+function ind(){var b=$("#tabs button.on"),i=$("#ind");if(!b)return;i.style.width=b.offsetWidth+"px";i.style.transform="translateX("+b.offsetLeft+"px)";b.scrollIntoView&&b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}
+function tab(t){if(!$('.sec[data-tab="'+t+'"]'))t="profile";
+  var idx=order.indexOf(t);if(idx===cur&&cur>-1)return;
+  $("#stage").style.setProperty("--dx",cur<0?0:(idx>cur?1:-1));cur=idx;
+  $$(".sec[data-tab]").forEach(function(e){e.classList.remove("act")});
+  void $("#stage").offsetWidth;
+  $$(".sec[data-tab]").forEach(function(e){e.classList.toggle("act",e.dataset.tab===t)});
+  $$("#tabs button").forEach(function(b){var on=b.dataset.t===t;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});ind();
+  try{history.replaceState(null,"","#"+t)}catch(e){}}
+$$("#tabs button").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+window.addEventListener("hashchange",function(){tab(location.hash.slice(1))});
+window.addEventListener("resize",ind);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ind);
+if(window.matchMedia("(max-width:860px)").matches)$("#opts").open=false;
+
+// accessibility: roles, labels, keyboard
+function a11y(){
+  var n=$("#nm").value||T("Unnamed"),s=$("#sv").value||T("Server");
+  $$(".av").forEach(function(el){
+    if(el.closest(".floatpop"))return;
+    if(/background/.test(el.getAttribute("style")||"")){el.setAttribute("aria-hidden","true");return}
+    el.dataset.dyn=1;
+    if(el.matches(".st-wrap,.s24")&&!el.closest(".pop,.modal")){el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-label",T("Show profile card of {0}",n))}
+    else{el.setAttribute("role","img");el.setAttribute("aria-label",T("Avatar of {0}",n))}
+  });
+  $$(".srv").forEach(function(el){
+    if(el.classList.contains("dim")){el.setAttribute("aria-hidden","true");return}
+    el.dataset.dyn=1;
+    if(el.closest("#ssizes")||el.closest(".inv")){el.setAttribute("role","img");el.setAttribute("aria-label",T("Server icon of {0}",s))}
+    else{el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-label",T("Select server {0}",s));el.setAttribute("aria-pressed",el.classList.contains("sel")?"true":"false")}
+  });
+  $$("[contenteditable]").forEach(function(e){e.dataset.dyn=1;e.setAttribute("role","textbox");e.setAttribute("aria-multiline","true");e.setAttribute("aria-label",T("Editable message text"))});
+}
+
+// profile popout
+var FP=null,FPT=null;
+function closePop(back){if(FP){FP.remove();FP=null;if(back&&FPT&&FPT.focus)FPT.focus()}}
+function openPop(el){closePop();var src=$(".pop");if(!src)return;FPT=el;FP=document.createElement("div");FP.className="floatpop";FP.setAttribute("role","dialog");FP.setAttribute("aria-label",T("Profile card of {0}",$("#nm").value||T("Unnamed")));FP.tabIndex=-1;
+  var c=src.cloneNode(true);c.style.width="340px";FP.appendChild(c);document.body.appendChild(FP);
+  var r=el.getBoundingClientRect(),w=FP.offsetWidth,h=FP.offsetHeight,x=r.right+10,y=r.top;
+  if(x+w>innerWidth-8)x=Math.max(8,r.left-w-10);if(x<8)x=Math.max(8,(innerWidth-w)/2);if(y+h>innerHeight-8)y=Math.max(8,innerHeight-h-8);
+  FP.style.left=x+"px";FP.style.top=y+"px";FP.focus();}
+document.addEventListener("click",function(e){
+  var a=e.target.closest(".av.st-wrap, .av.s24");
+  if(a&&!e.target.closest(".floatpop")&&!a.closest(".pop,.modal")){e.stopPropagation();openPop(a);return}
+  var sv=e.target.closest(".srv.shp");
+  if(sv&&!sv.closest("#ssizes")&&!sv.closest(".inv")){var rail=sv.parentNode;$$(".srv.shp",rail).forEach(function(x){x.classList.remove("sel","unr")});sv.classList.add("sel","hov");$$(".srv.shp.hov:not(.sel)",rail).forEach(function(x){if(!x.closest(".states"))x.classList.remove("hov")});a11y();return}
+  if(!e.target.closest(".floatpop"))closePop();
+},true);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")closePop(true);
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role="button"][tabindex]:not(button)')){e.preventDefault();e.target.click()}
+});
+$$("#tabs button").forEach(function(b){b.addEventListener("click",function(){closePop()})});
+$$(".mem,.dm .it").forEach(function(m){m.addEventListener("click",function(){$$(".mem,.dm .it",m.parentNode).forEach(function(x){x.classList.remove("on")});if(m.classList.contains("it"))m.classList.add("on")})});
+
+// language
+function setLang(l){
+  LANG=l;root.lang=l;
+  var w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,null),n;
+  while((n=w.nextNode())){var p=n.parentNode&&n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE"||p==="NOSCRIPT")continue;
+    if(!ORIG.has(n))ORIG.set(n,n.nodeValue);var b=ORIG.get(n),k=b.trim();
+    n.nodeValue=(l==="fr"&&k&&FR[k])?b.replace(k,FR[k]):b}
+  $$("[aria-label],[title],[placeholder]").forEach(function(el){if(el.dataset.dyn)return;el.__o=el.__o||{};
+    ["aria-label","title","placeholder"].forEach(function(a){if(!el.hasAttribute(a))return;if(el.__o[a]===undefined)el.__o[a]=el.getAttribute(a);var b=el.__o[a];el.setAttribute(a,(l==="fr"&&FR[b])||b)})});
+  document.title=T("Discord avatar and banner preview");
+  var d=T("Preview your Discord avatar, banner and server icon at every size. Runs fully in your browser.");
+  $$('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').forEach(function(m){m.content=d});
+  $$('meta[property="og:title"],meta[name="twitter:title"]').forEach(function(m){m.content=document.title});
+  ["nm","un","sv"].forEach(function(k){var i=$("#"+k);if(!i.dataset.d)i.value=DEF[l][k]});
+  pressed("lang",l);labels();checks();names();
+  try{localStorage.setItem(LKEY,l)}catch(e){}
+}
+seg("lang",setLang);
+
+status();
+var start="en";try{start=localStorage.getItem(LKEY)||""}catch(e){}
+if(start!=="en"&&start!=="fr")start=(navigator.language||"en").toLowerCase().indexOf("fr")===0?"fr":"en";
+names();checks();labels();
+tab(location.hash.slice(1)||"profile");
+setLang(start);
+})();
+
+</script>
+</body>
+</html>
